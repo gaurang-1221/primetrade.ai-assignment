@@ -21,54 +21,102 @@ export default function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-300">
-      <div className="bg-white shadow-xl rounded-2xl p-10 w-full max-w-md">
+    <div className="relative flex items-center justify-center min-h-screen p-4 md:p-6 overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 gradient-bg-primary"></div>
+      
+      {/* Decorative blobs */}
+      <div className="decorative-blob decorative-blob-1"></div>
+      <div className="decorative-blob decorative-blob-2"></div>
+      <div className="decorative-blob decorative-blob-3"></div>
 
-        <h1 className="text-4xl font-bold text-center text-blue-600 mb-6">
-          Login
-        </h1>
-
-        {error && (
-          <p className="bg-red-100 text-red-600 text-sm p-3 rounded mb-4">
-            {error}
-          </p>
-        )}
-
-        <form onSubmit={submit} className="space-y-5">
-
-          <div>
-            <label className="block mb-1 text-gray-700">Email</label>
-            <input
-              type="email"
-              placeholder="Enter email"
-              className="border w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm"
-              onChange={(e) => setData({ ...data, email: e.target.value })}
-              required
-            />
+      {/* Main content */}
+      <div className="relative z-10 w-full max-w-md mx-auto">
+        <div className="glass-effect rounded-3xl p-8 md:p-10 animate-fadeIn animate-glow shadow-2xl">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <div className="inline-block bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full p-5 mb-5 animate-float shadow-2xl">
+              <span className="text-5xl">🔐</span>
+            </div>
+            <h1 className="text-5xl font-extrabold gradient-text-primary mb-3 tracking-tight">
+              Welcome Back
+            </h1>
+            <p className="text-gray-600 text-lg font-medium">Sign in to continue your journey</p>
           </div>
 
-          <div>
-            <label className="block mb-1 text-gray-700">Password</label>
-            <input
-              type="password"
-              placeholder="Enter password"
-              className="border w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm"
-              onChange={(e) => setData({ ...data, password: e.target.value })}
-              required
-            />
+          {/* Error message */}
+          {error && (
+            <div className="bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 text-red-700 p-4 rounded-xl mb-6 animate-slideIn shadow-lg">
+              <div className="flex items-center gap-3">
+                <span className="text-2xl">⚠️</span>
+                <p className="font-semibold">{error}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Form */}
+          <form onSubmit={submit} className="space-y-6">
+            <div>
+              <label className="block mb-3 text-gray-700 font-bold text-sm uppercase tracking-wide">
+                Email Address
+              </label>
+              <div className="relative">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="input-glow border-2 border-gray-300 w-full px-5 py-4 pl-14 rounded-2xl focus:outline-none transition-all bg-white/90 backdrop-blur-sm text-gray-800 placeholder-gray-400 font-medium"
+                  onChange={(e) => setData({ ...data, email: e.target.value })}
+                  value={data.email}
+                  required
+                  aria-label="Email input"
+                />
+                <span className="absolute left-5 top-1/2 transform -translate-y-1/2 text-2xl">
+                  📧
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <label className="block mb-3 text-gray-700 font-bold text-sm uppercase tracking-wide">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type="password"
+                  placeholder="Enter your password"
+                  className="input-glow border-2 border-gray-300 w-full px-5 py-4 pl-14 rounded-2xl focus:outline-none transition-all bg-white/90 backdrop-blur-sm text-gray-800 placeholder-gray-400 font-medium"
+                  onChange={(e) => setData({ ...data, password: e.target.value })}
+                  value={data.password}
+                  required
+                  aria-label="Password input"
+                />
+                <span className="absolute left-5 top-1/2 transform -translate-y-1/2 text-2xl">
+                  🔒
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="button-gradient w-full text-white py-4 rounded-2xl font-bold text-lg shadow-2xl transition-all transform hover:scale-105 active:scale-95"
+            >
+              Sign In
+            </button>
+          </form>
+
+          {/* Footer */}
+          <div className="mt-8 text-center">
+            <p className="text-gray-600 font-medium">
+              Don't have an account?{" "}
+              <Link
+                to="/register"
+                className="gradient-text-primary font-bold hover:underline transition-all inline-block hover:scale-105"
+              >
+                Create one now
+              </Link>
+            </p>
           </div>
-
-          <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 shadow-lg">
-            Login
-          </button>
-        </form>
-
-        <p className="text-center text-gray-700 mt-5">
-          Don’t have an account?{" "}
-          <Link to="/register" className="text-blue-600 hover:underline">
-            Register
-          </Link>
-        </p>
+        </div>
       </div>
     </div>
   );
